@@ -67,7 +67,7 @@ def text_to_sql(file:str, table:str):
     types = get_types_from_metadata(metadata)
     data = prep_columns_from_file(file, types)
     insert_data(table, data)
-    print("Success!")
+    print("ur hampster vomited bro dw tho the sql worked")
 
 #cur.execute("drop table test")
 conn.commit()
