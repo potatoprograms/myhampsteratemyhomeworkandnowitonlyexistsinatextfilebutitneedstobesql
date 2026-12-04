@@ -18,8 +18,9 @@ uhhhh you have to pay a trillion dollar to use it
 
 dont use it because it sucks 
 
-oh yea u gotta create ur table with multilinr like:
+oh yea u gotta create ur table with multilinr like (no empty lines in between tho)
 CREATE TABLE table(
+
 a text,
 
 b integer,
