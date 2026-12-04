@@ -17,3 +17,10 @@ pls just make sure ur columns are ONLY defined as column_name column_type   NO N
 uhhhh you have to pay a trillion dollar to use it
 
 dont use it because it sucks 
+
+oh yea u gotta create ur table with multilinr like:
+CREATE TABLE table(
+a text,
+b integer,
+c bool
+)
