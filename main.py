@@ -51,7 +51,7 @@ def prep_columns_from_file(file:str, type_reference:list) -> list:
         for i, token in enumerate(tokens):
             datatype = type_reference[i]
             #apply type conversion funciton
-            to_append.append(types_table[datatype](token))
+            to_append.append(types_table[datatype](token) if not token == "-" else None)
         final.append(tuple(to_append))
     return final
 
