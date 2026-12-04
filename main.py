@@ -5,7 +5,13 @@ types_table = {
     "int": int,
     "str": str,
     "float": float,
-    "boolean": lambda x: x.lower() == "true"
+    "boolean": lambda x: x.lower() == "true",
+    "real": float,
+    "integer": int,
+    "bool": lambda x: x.lower() == 'true',
+    "varchar": str,
+    "text": str,
+
 }
 conn = sqlite3.connect(DB)
 cur = conn.cursor()
@@ -31,18 +37,18 @@ def get_types_from_metadata(data:str) -> list:
     types = []
     for line in lines:
         #for now, assume the type is always last
-        clean_line = line.strip(" ,").split(" ")[0].lower()
+        clean_line = line.strip(" ,").split(" ")[-1].lower()
         types.append(clean_line)
     return types
 
 def prep_columns_from_file(file:str, type_reference:list) -> list:
-    f = open(file, "r"):
+    f = open(file, "r")
     lines = f.readlines()
     final = []
     for line in lines:
         #assume an id
         to_append = [None]
-        tokens = line.split(" ")
+        tokens = line.split()
         for i, token in enumerate(tokens):
             datatype = type_reference[i]
             #apply type conversion funciton
@@ -50,6 +56,20 @@ def prep_columns_from_file(file:str, type_reference:list) -> list:
         final.append(tuple(to_append))
     return final
 
-    
+def insert_data(table:str, data:list):
+    placeholders = ", ".join(["?"] * len(data[0]))
+    cur.executemany(f"""
+        insert into {table} values ({placeholders})
+    """, data)
+    conn.commit()
+
+def text_to_sql(file:str, table:str):
+    metadata = get_metadata_of_table(table)
+    types = get_types_from_metadata(metadata)
+    data = prep_columns_from_file(file, types)
+    insert_data(table, data)
+    print("Success!")
+
 #cur.execute("drop table test")
+conn.commit()
 conn.close()
