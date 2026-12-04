@@ -15,29 +15,28 @@ types_table = {
 }
 conn = sqlite3.connect(DB)
 cur = conn.cursor()
-
-cur.execute("""
-    create table if not exists test(
-        test int, 
-        test2 str
-    )
-    """)
+#cur.execute("""
+   # create table if not exists test(
+    #    id integer primary key autoincrement,
+    #    test int, 
+    #    test2 str,
+      #  test3 bool
+   # )
+   # """)
 def get_metadata_of_table(table:str) -> str:
     cur.execute("""
         select sql from sqlite_schema where tbl_name = ?;
     """, (table,))
     return cur.fetchone()[0]
 
-print(get_metadata_of_table("test"))
-
 def get_types_from_metadata(data:str) -> list:
     lines = data.splitlines()
-    #remove first and last element 
-    lines = lines[1:-1]
+    #remove first and last element (and the id)
+    lines = lines[2:-1]
     types = []
     for line in lines:
         #for now, assume the type is always last
-        clean_line = line.strip(" ,").split(" ")[-1].lower()
+        clean_line = line.strip(" ,").split()[1].split("(")[0].lower()
         types.append(clean_line)
     return types
 
@@ -72,4 +71,6 @@ def text_to_sql(file:str, table:str):
 
 #cur.execute("drop table test")
 conn.commit()
+#text_to_sql(FILE, "test")
+#print(cur.execute("select * from test").fetchall())
 conn.close()
